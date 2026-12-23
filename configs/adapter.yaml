@@ -1,0 +1,10 @@
+base_model: OS-Copilot/OS-Atlas-Pro-4B
+revision: 06b790b907d82f29bb317ba889e6888805953036
+rank: 8
+alpha: 16
+dropout: 0.05
+layers: [24, 25, 26, 27, 28, 29, 30, 31]
+target_projections: [qkv_proj, o_proj, gate_up_proj, down_proj]
+base_frozen: true
+vision_frozen: true
+trainable_parameters: 3145728

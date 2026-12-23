@@ -1,0 +1,12 @@
+learning_rate: 0.000002
+beta: 0.1
+sft_anchor_weight: 0.25
+optimizer: AdamW
+weight_decay: 0.01
+gradient_accumulation: 4
+max_gradient_norm: 1.0
+pair_exposures: 652
+distinct_preference_pairs: 218
+optimizer_steps: 163
+retention_exposures: 163
+measured_training_seconds: 4202.119513511658

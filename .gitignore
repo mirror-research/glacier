@@ -1,0 +1,7 @@
+.env
+*.safetensors
+checkpoints/
+outputs/
+__pycache__/
+*.pyc
+*.egg-info/
