@@ -16,7 +16,7 @@ MDI-150: 137/150 operation (91.33%), 48/70 point grounding (68.57%), 107/150 exa
 Manifest and predictions not bundled. The separate earlier pre-DPO Mirror adapter evaluation is accessible with the androidcontrol-earlier subcommand, and must never be presented as DPO652. CUDA inference requires the pinned base and authorized adapter. Local GPU validation reproduced 10/10 frozen saved outputs exactly, with matched action and scoring parity.
 
 ## Related pages
-Model card: https://huggingface.co/naise444/Glacier-4B (private). Dataset card: https://huggingface.co/datasets/naise444/MDI-150 (private, empty). Research website is not published yet.
+Model card: https://huggingface.co/naise444/Glacier-4B (private). Dataset card: https://huggingface.co/datasets/naise444/MDI-150 (private, ID-only selection index). Research website is not published yet.
 
 ## Licence
 Apache-2.0 for Mirror-owned code only, subject to preservation of upstream terms and notices. No rights granted for weights, screenshots, labels or third-party source. See NOTICE and LICENSES/InternVL-MIT.txt. The separate model and dataset cards disclose the source-terms conflict.
