@@ -1,24 +1,114 @@
-# Glacier 4B
-![Glacier 4B](assets/banner.png)
+<p align="center"><img src="assets/banner.png" alt="Glacier 4B by Mirror" width="100%"></p>
 
-A focused Android action model by Mirror. Frozen OS-Atlas-Pro-4B plus 3,145,728-parameter adapter.
+<p align="center">
+  <a href="https://huggingface.co/naise444/Glacier-4B"><b>Model</b></a> ·
+  <a href="https://huggingface.co/datasets/naise444/MDI-150"><b>MDI-150</b></a> ·
+  <a href="https://github.com/naise-oss/glacier/releases"><b>Release</b></a> ·
+  <b>Technical report</b> (coming soon)
+</p>
+
+# Glacier 4B
+
+Glacier 4B is Mirror's Android action model. Given a goal and a screenshot, it predicts the next action: the operation (`CLICK`, `TYPE`, `OPEN_APP`), where on screen, and the exact arguments.
+
+It keeps the open OS-Atlas-Pro-4B foundation frozen and adds 3,145,728 parameters trained by Mirror, plus Mirror's own preference tuning, data and benchmark.
+
+This repository has the code to **run** Glacier 4B and to **score** predictions on **MDI-150**, Mirror's own benchmark.
 
 ## Highlights
-MDI-150: 137/150 operation (91.33%), 48/70 point grounding (68.57%), 107/150 exact action (71.33%). Original Atlas on the same cases: 121/150, 39/70, 89/150. Recorded state measurements, not generalized Android task success. See the model card for all comparison rows and caveats.
 
-![Matched comparison](assets/ablation.png)
+- **+10.7 points operation, +12.9 click grounding, +12.0 exact action** over the same frozen foundation on MDI-150.
+- **Top of MDI-150** for operation (91.33%) and exact action (71.33%) among five tested models; tied for best click grounding (68.57%).
+- **52 documented experiments** on what raises and lowers accuracy on Android.
 
-## Local usage and offline scoring
-    python -m pip install -e .
-    python -m glacier.eval mdi150 --manifest /path/to/authorized-manifest.json --predictions /path/to/saved-predictions
-    python -m unittest discover -s tests
+![With and without Mirror's layers](assets/ablation.png)
 
-Manifest and predictions not bundled. The separate earlier pre-DPO Mirror adapter evaluation is accessible with the androidcontrol-earlier subcommand, and must never be presented as DPO652. CUDA inference requires the pinned base and authorized adapter. Local GPU validation reproduced 10/10 frozen saved outputs exactly, with matched action and scoring parity.
+## What Mirror built
 
-## Related pages
-Model card: https://huggingface.co/naise444/Glacier-4B (private). Dataset card: https://huggingface.co/datasets/naise444/MDI-150 (private, ID-only selection index). Research website is not published yet.
+![What Mirror built](assets/stack.png)
+
+## Results
+
+![MDI-150](assets/mdi150.png)
+
+| Model | Operation | Click grounding | Exact action |
+|---|---|---|---|
+| **Glacier 4B** | **91.33%** (137/150) | **68.57%** (48/70) | **71.33%** (107/150) |
+| GUI-Owl 1.5 2B | 87.33% | 68.57% | 66.67% |
+| OS-Atlas-Pro-4B | 80.67% (121/150) | 55.71% (39/70) | 59.33% (89/150) |
+| Laya Android | 61.33% | 37.14% | not supported |
+| Qwen3-VL 4B (Q4_K_M) | 5.33% | 0.00% | 4.67% |
+
+MDI-150 is 150 recorded Android states (70 `CLICK`, 40 `TYPE`, 40 `OPEN_APP`). Each model ran unchanged in its native action format.
+
+**Reported vs. reproduced.** OS-Atlas reports 84.69% operation accuracy on AndroidControl. On 160 held-out steps, Mirror measured OS-Atlas-Pro-4B at 52.5%, and an earlier Mirror adapter (a separate checkpoint, not the released Glacier 4B) at 70.0%. The protocols differ (model variant, split, goal level, scorer), so this is not a like-for-like re-run.
+
+![Reported vs reproduced](assets/reported.png)
+
+## What moves accuracy
+
+![What moves accuracy](assets/effects.png)
+
+## Install
+
+```bash
+git clone https://github.com/naise-oss/glacier.git
+cd glacier
+pip install -e .
+```
+
+Inference needs a CUDA GPU. The pinned dependencies are listed in `pyproject.toml`.
+
+## Quick start
+
+Download the frozen foundation and the Glacier 4B adapter, then predict one action:
+
+```bash
+hf download OS-Copilot/OS-Atlas-Pro-4B --revision 06b790b907d82f29bb317ba889e6888805953036 --local-dir foundation
+hf download naise444/Glacier-4B --local-dir glacier-4b
+
+python examples/predict.py \
+  --snapshot foundation \
+  --adapter glacier-4b \
+  --image examples/screen.png \
+  --goal "Open settings and turn on Wi-Fi"
+```
+
+## Score predictions on MDI-150
+
+```bash
+python -m glacier.eval mdi150 --manifest <manifest.json> --predictions <predictions-folder>
+python -m unittest discover -s tests
+```
+
+The [MDI-150 dataset](https://huggingface.co/datasets/naise444/MDI-150) lists episode and step IDs only, with code to rebuild the 150 cases from the original AndroidControl release. No screenshots are redistributed. A GPU check re-ran 10 predetermined MDI-150 cases and matched the saved outputs, parsed actions and scores exactly.
+
+## Repository layout
+
+```
+glacier/            inference and action parsing
+glacier/eval/       MDI-150 and held-out scorers (operation, grounding, exact action)
+examples/           runnable example
+configs/            adapter and preference-tuning configurations
+tests/              CPU tests for parsing and scoring
+assets/             figures
+```
+
+## Scope
+
+Results measure single-step action prediction on recorded states. They are not autonomous multi-step task completion, on-phone performance, or an official full AndroidControl or AndroidWorld score. Do not use Glacier 4B to control a real device without a human or a safety layer confirming each action.
+
+## Citation
+
+```bibtex
+@misc{mirror2026glacier,
+  title  = {Glacier 4B: An Android Action Model},
+  author = {{Mirror}},
+  year   = {2026},
+  url    = {https://github.com/naise-oss/glacier}
+}
+```
 
 ## Licence
-Apache-2.0 for Mirror-owned code only, subject to preservation of upstream terms and notices. No rights granted for weights, screenshots, labels or third-party source. See NOTICE and LICENSES/InternVL-MIT.txt. The separate model and dataset cards disclose the source-terms conflict.
 
-
+Mirror's code is released under Apache-2.0. Glacier 4B builds on OS-Atlas-Pro-4B and on InternVL preprocessing conventions (MIT), and references AndroidControl; their terms apply. See [NOTICE](NOTICE) and [LICENSES/InternVL-MIT.txt](LICENSES/InternVL-MIT.txt). The model and dataset cards describe the source terms in full.

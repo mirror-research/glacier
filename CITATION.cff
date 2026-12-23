@@ -3,4 +3,7 @@ message: "If you use this work, please cite it as below."
 title: "Glacier 4B"
 authors:
   - name: Mirror
-version: "1.0-research-candidate"
+version: "0.1.0-preview"
+url: "https://github.com/naise-oss/glacier"
+repository-code: "https://github.com/naise-oss/glacier"
+license: Apache-2.0
