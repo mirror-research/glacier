@@ -1,9 +1,9 @@
 <p align="center"><img src="assets/banner.png" alt="Glacier 4B by Mirror" width="100%"></p>
 
 <p align="center">
-  <a href="https://huggingface.co/naise444/Glacier-4B"><b>Model</b></a> ·
-  <a href="https://huggingface.co/datasets/naise444/MDI-150"><b>MDI-150</b></a> ·
-  <a href="https://github.com/naise-oss/glacier/releases"><b>Release</b></a> ·
+  <a href="https://huggingface.co/mirror-research/Glacier-4B"><b>Model</b></a> ·
+  <a href="https://huggingface.co/datasets/mirror-research/MDI-150"><b>MDI-150</b></a> ·
+  <a href="https://github.com/mirror-research/glacier/releases"><b>Release</b></a> ·
   <b>Technical report</b> (coming soon)
 </p>
 
@@ -52,7 +52,7 @@ MDI-150 is 150 recorded Android states (70 `CLICK`, 40 `TYPE`, 40 `OPEN_APP`). E
 ## Install
 
 ```bash
-git clone https://github.com/naise-oss/glacier.git
+git clone https://github.com/mirror-research/glacier.git
 cd glacier
 pip install -e .
 ```
@@ -65,7 +65,7 @@ Download the frozen foundation and the Glacier 4B adapter, then predict one acti
 
 ```bash
 hf download OS-Copilot/OS-Atlas-Pro-4B --revision 06b790b907d82f29bb317ba889e6888805953036 --local-dir foundation
-hf download naise444/Glacier-4B --local-dir glacier-4b
+hf download mirror-research/Glacier-4B --local-dir glacier-4b
 
 python examples/predict.py \
   --snapshot foundation \
@@ -81,7 +81,7 @@ python -m glacier.eval mdi150 --manifest <manifest.json> --predictions <predicti
 python -m unittest discover -s tests
 ```
 
-The [MDI-150 dataset](https://huggingface.co/datasets/naise444/MDI-150) lists episode and step IDs only, with code to rebuild the 150 cases from the original AndroidControl release. No screenshots are redistributed. A GPU check re-ran 10 predetermined MDI-150 cases and matched the saved outputs, parsed actions and scores exactly.
+The [MDI-150 dataset](https://huggingface.co/datasets/mirror-research/MDI-150) lists episode and step IDs only, with code to rebuild the 150 cases from the original AndroidControl release. No screenshots are redistributed. A GPU check re-ran 10 predetermined MDI-150 cases and matched the saved outputs, parsed actions and scores exactly.
 
 ## Repository layout
 
@@ -105,7 +105,7 @@ Results measure single-step action prediction on recorded states. They are not a
   title  = {Glacier 4B: An Android Action Model},
   author = {{Mirror}},
   year   = {2026},
-  url    = {https://github.com/naise-oss/glacier}
+  url    = {https://github.com/mirror-research/glacier}
 }
 ```
 

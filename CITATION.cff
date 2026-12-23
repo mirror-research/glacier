@@ -4,6 +4,6 @@ title: "Glacier 4B"
 authors:
   - name: Mirror
 version: "0.1.0-preview"
-url: "https://github.com/naise-oss/glacier"
-repository-code: "https://github.com/naise-oss/glacier"
+url: "https://github.com/mirror-research/glacier"
+repository-code: "https://github.com/mirror-research/glacier"
 license: Apache-2.0
