@@ -4,7 +4,7 @@
   <a href="https://huggingface.co/mirror-research/Glacier-4B"><b>Model</b></a> ·
   <a href="https://huggingface.co/datasets/mirror-research/MDI-150"><b>MDI-150</b></a> ·
   <a href="https://github.com/mirror-research/glacier/releases"><b>Release</b></a> ·
-  <b>Technical report</b> (coming soon)
+  <a href="docs/Glacier-Technical-Report-Part-I.pdf"><b>Technical report (Part I)</b></a>
 </p>
 
 # Glacier 4B
@@ -48,6 +48,10 @@ MDI-150 is 150 recorded Android states (70 `CLICK`, 40 `TYPE`, 40 `OPEN_APP`). E
 ## What moves accuracy
 
 ![What moves accuracy](assets/effects.png)
+
+## Technical report
+
+[Glacier: From Action Prediction to Reliable Mobile Agents — Part I](docs/Glacier-Technical-Report-Part-I.pdf) ([Markdown](docs/Glacier-Technical-Report-Part-I.md)) covers Mirror's earlier compact and accessibility-based models, from the 5.13M-parameter pilot through V24, and why higher step accuracy did not always mean more completed tasks. Part II, covering Glacier 4B, is in preparation.
 
 ## Install
 
@@ -113,6 +117,7 @@ examples/           runnable example
 configs/            adapter and preference-tuning configurations
 tests/              CPU tests for parsing and scoring
 assets/             figures
+docs/               technical report
 ```
 
 ## Scope
