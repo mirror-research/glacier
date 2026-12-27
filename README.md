@@ -61,7 +61,7 @@ cd glacier
 pip install -e .
 ```
 
-Inference needs a CUDA GPU (Linux or Windows). The pinned dependencies are listed in `pyproject.toml` and install from PyPI. To use a specific CUDA build of PyTorch instead, install it first, for example CUDA 13.2:
+Anyone can download and run Glacier 4B. The measured configuration uses an NVIDIA CUDA GPU with NF4 quantization. Without CUDA, the same code loads the model unquantized in BF16 on an Apple Silicon GPU (macOS 14+) or on the CPU: this needs about 9 GB of free memory, is slower, and is not the configuration behind the reported scores. The pinned dependencies are listed in `pyproject.toml` and install from PyPI. To use a specific CUDA build of PyTorch instead, install it first, for example CUDA 13.2:
 
 ```bash
 pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
@@ -93,7 +93,7 @@ python examples/predict.py \
 python reconstruct_local.py --ids MDI-150-IDs.csv --episodes <episodes-folder> --screens <screens-folder> --output manifest.json
 ```
 
-2. Run Glacier 4B on every case (CUDA GPU):
+2. Run Glacier 4B on every case (CUDA GPU recommended; Apple GPU or CPU also work, more slowly):
 
 ```bash
 python -m glacier.eval.predict_mdi150 --manifest manifest.json --snapshot foundation --adapter glacier-4b --output predictions
