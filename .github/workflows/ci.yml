@@ -8,5 +8,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
+      - uses: astral-sh/setup-uv@v6
+      - name: Check that the pinned dependencies install from PyPI
+        run: uv pip compile pyproject.toml --python-version 3.11 --python-platform x86_64-manylinux_2_28 -q > /dev/null
       - run: python -m compileall -q glacier
       - run: python -m unittest discover -s tests
