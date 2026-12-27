@@ -57,7 +57,14 @@ cd glacier
 pip install -e .
 ```
 
-Inference needs a CUDA GPU. The pinned dependencies are listed in `pyproject.toml`.
+Inference needs a CUDA GPU (Linux or Windows). The pinned dependencies are listed in `pyproject.toml` and install from PyPI. To use a specific CUDA build of PyTorch instead, install it first, for example CUDA 13.2:
+
+```bash
+pip install torch==2.15.0 torchvision==0.29.2 --index-url https://download.pytorch.org/whl/cu132
+pip install -e .
+```
+
+The parser, scorer and tests run on any machine with Python 3.10 or newer, without a GPU.
 
 ## Quick start
 
@@ -76,8 +83,22 @@ python examples/predict.py \
 
 ## Score predictions on MDI-150
 
+1. Rebuild the 150-case manifest from your own copy of AndroidControl with `reconstruct_local.py` from the [MDI-150 dataset](https://huggingface.co/datasets/mirror-research/MDI-150):
+
 ```bash
-python -m glacier.eval mdi150 --manifest <manifest.json> --predictions <predictions-folder>
+python reconstruct_local.py --ids MDI-150-IDs.csv --episodes <episodes-folder> --screens <screens-folder> --output manifest.json
+```
+
+2. Run Glacier 4B on every case (CUDA GPU):
+
+```bash
+python -m glacier.eval.predict_mdi150 --manifest manifest.json --snapshot foundation --adapter glacier-4b --output predictions
+```
+
+3. Score the predictions (CPU):
+
+```bash
+python -m glacier.eval mdi150 --manifest manifest.json --predictions predictions
 python -m unittest discover -s tests
 ```
 
@@ -87,7 +108,7 @@ The [MDI-150 dataset](https://huggingface.co/datasets/mirror-research/MDI-150) l
 
 ```
 glacier/            inference and action parsing
-glacier/eval/       MDI-150 and held-out scorers (operation, grounding, exact action)
+glacier/eval/       MDI-150 prediction runner and scorers (operation, grounding, exact action)
 examples/           runnable example
 configs/            adapter and preference-tuning configurations
 tests/              CPU tests for parsing and scoring
